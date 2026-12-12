@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "xbrl_fact_record.v1.json",
+  "title": "xbrl_fact_record.v1",
+  "x-version": "1.0.0",
+  "description": "Flat canonical Inline XBRL extracted fact record with exact Decimal value, resolved unit, dimensional digest, and immutable byte offsets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "feed",
+    "cik",
+    "accession_no",
+    "form_type",
+    "filing_date",
+    "primary_doc",
+    "document_sha256",
+    "fact_id",
+    "taxonomy",
+    "concept_qname",
+    "extension_status",
+    "context_ref",
+    "period_kind",
+    "period_start",
+    "period_end",
+    "is_dimensional",
+    "dimension_digest",
+    "unit_ref",
+    "unit_canonical",
+    "reporting_basis",
+    "ix_format",
+    "raw_displayed",
+    "scale",
+    "decimals",
+    "xbrl_sign",
+    "presentation_negated",
+    "analytical_sign",
+    "scaled_decimal",
+    "byte_start",
+    "byte_end",
+    "continuation_count",
+    "fact_digest_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "xbrl_fact_record.v1"
+    },
+    "feed": {
+      "type": "string",
+      "enum": [
+        "sec:edgar",
+        "edgar-morning-brew"
+      ]
+    },
+    "cik": {
+      "type": "string",
+      "pattern": "^[0-9]{10}$"
+    },
+    "accession_no": {
+      "type": "string",
+      "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}$"
+    },
+    "form_type": {
+      "type": "string",
+      "enum": [
+        "10-K",
+        "10-K/A",
+        "10-Q",
+        "10-Q/A",
+        "8-K",
+        "8-K/A",
+        "20-F",
+        "20-F/A",
+        "6-K"
+      ]
+    },
+    "filing_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "primary_doc": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "document_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "fact_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+    },
+    "taxonomy": {
+      "type": "string",
+      "enum": [
+        "us-gaap-2026",
+        "ifrs-full-2025",
+        "dei",
+        "srt",
+        "ecd",
+        "issuer-extension"
+      ]
+    },
+    "concept_qname": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}:[A-Za-z_][A-Za-z0-9_.-]{0,191}$"
+    },
+    "extension_status": {
+      "type": "string",
+      "enum": [
+        "EXACT_STANDARD",
+        "EXACT_ISSUER",
+        "RECONCILED_ROLLUP",
+        "REVIEWED_EQUIVALENT",
+        "CANDIDATE_MAPPING",
+        "UNRESOLVED_EXTENSION",
+        "CONFLICTING_MAPPING"
+      ]
+    },
+    "context_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+    },
+    "period_kind": {
+      "type": "string",
+      "enum": [
+        "instant",
+        "duration"
+      ]
+    },
+    "period_start": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "period_end": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "is_dimensional": {
+      "type": "boolean"
+    },
+    "dimension_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "unit_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+    },
+    "unit_canonical": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_:/.-]{1,128}$"
+    },
+    "reporting_basis": {
+      "type": "string",
+      "enum": [
+        "US_GAAP",
+        "IFRS",
+        "NON_GAAP",
+        "REGULATORY_OTHER"
+      ]
+    },
+    "ix_format": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_:-]{1,64}$"
+    },
+    "raw_displayed": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "scale": {
+      "type": "integer",
+      "minimum": -18,
+      "maximum": 18
+    },
+    "decimals": {
+      "type": "string",
+      "pattern": "^(INF|-?[0-9]{1,2})$"
+    },
+    "xbrl_sign": {
+      "type": "integer",
+      "enum": [
+        1,
+        -1
+      ]
+    },
+    "presentation_negated": {
+      "type": "boolean"
+    },
+    "analytical_sign": {
+      "type": "integer",
+      "enum": [
+        1,
+        -1
+      ]
+    },
+    "scaled_decimal": {
+      "type": "string",
+      "pattern": "^(?:0|-?[1-9][0-9]*(?:\\.[0-9]*[1-9])?|0\\.[0-9]*[1-9]|-0\\.[0-9]*[1-9])$"
+    },
+    "byte_start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "byte_end": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "continuation_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256
+    },
+    "fact_digest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
