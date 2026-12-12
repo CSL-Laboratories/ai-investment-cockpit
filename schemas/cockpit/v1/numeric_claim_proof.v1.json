@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "numeric_claim_proof.v1.json",
+  "title": "numeric_claim_proof.v1",
+  "x-version": "1.0.0",
+  "description": "Flat 13-sink deterministic numeric claim proof binding a rendered slot token to filing accession, concept, context, unit, exact Decimal, and closed derivation AST.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "proof_id",
+    "claim_kind",
+    "publication_class",
+    "sink",
+    "slot_token",
+    "temporal_view",
+    "as_of_filing_date",
+    "snapshot_sha256",
+    "ast_op",
+    "ast_canonical_json",
+    "leaf_fact_digests",
+    "source_accessions",
+    "concept_qname",
+    "context_ref",
+    "unit_canonical",
+    "exact_decimal",
+    "rounding_mode",
+    "display_precision",
+    "rendered_display",
+    "non_reliance_blocked"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "numeric_claim_proof.v1"
+    },
+    "proof_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "claim_kind": {
+      "type": "string",
+      "enum": [
+        "direct_fact",
+        "derived_formula"
+      ]
+    },
+    "publication_class": {
+      "type": "string",
+      "enum": [
+        "VERIFIED_FACT",
+        "VERIFIED_DERIVATION",
+        "ATTRIBUTED_QUALITATIVE",
+        "UNVERIFIED_ESTIMATE",
+        "NOT_DISCLOSED_IN_FILING",
+        "EXTRACTION_UNRESOLVED"
+      ]
+    },
+    "sink": {
+      "type": "string",
+      "enum": [
+        "brief",
+        "notification",
+        "table",
+        "sparkline",
+        "waterfall",
+        "axis",
+        "tooltip",
+        "popover",
+        "csv",
+        "clipboard",
+        "a11y",
+        "terminal",
+        "saved_report"
+      ]
+    },
+    "slot_token": {
+      "type": "string",
+      "pattern": "^\\{\\{SLOT:[A-Za-z0-9_.-]{1,96}\\}\\}$"
+    },
+    "temporal_view": {
+      "type": "string",
+      "enum": [
+        "AS_FILED",
+        "AS_KNOWN_AT",
+        "LATEST_RECONCILED"
+      ]
+    },
+    "as_of_filing_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "ast_op": {
+      "type": "string",
+      "enum": [
+        "LEAF",
+        "ADD",
+        "SUB",
+        "MUL",
+        "DIV",
+        "YOY_PCT",
+        "TTM_SUM",
+        "BPS_DIFF",
+        "NEGATE",
+        "Q4_FROM_FY_YTD"
+      ]
+    },
+    "ast_canonical_json": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 8192
+    },
+    "leaf_fact_digests": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "source_accessions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}$"
+      }
+    },
+    "concept_qname": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}:[A-Za-z_][A-Za-z0-9_.-]{0,191}$"
+    },
+    "context_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+    },
+    "unit_canonical": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_:/.-]{1,128}$"
+    },
+    "exact_decimal": {
+      "type": "string",
+      "pattern": "^(?:0|-?[1-9][0-9]*(?:\\.[0-9]*[1-9])?|0\\.[0-9]*[1-9]|-0\\.[0-9]*[1-9])$"
+    },
+    "rounding_mode": {
+      "type": "string",
+      "enum": [
+        "EXACT",
+        "ROUND_HALF_EVEN",
+        "ROUND_HALF_UP"
+      ]
+    },
+    "display_precision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12
+    },
+    "rendered_display": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "non_reliance_blocked": {
+      "type": "boolean"
+    }
+  }
+}

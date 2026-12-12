@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "filing_amendment_chain.v1.json",
+  "title": "filing_amendment_chain.v1",
+  "x-version": "1.0.0",
+  "description": "Flat point-in-time amendment and restatement lineage record capturing 10-K/A, 10-Q/A, 8-K Item 4.02 non-reliance, and scoped supersession without lookahead.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "chain_id",
+    "cik",
+    "root_accession_no",
+    "root_form_type",
+    "root_filing_date",
+    "head_accession_no",
+    "head_form_type",
+    "head_filing_date",
+    "edge_kind",
+    "amendment_scope",
+    "ordered_accessions",
+    "affected_concepts",
+    "non_reliance_active",
+    "non_reliance_accession",
+    "non_reliance_date",
+    "reinstated_by_accession",
+    "reinstated_date",
+    "revision_count",
+    "as_of_cutoff_date"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "filing_amendment_chain.v1"
+    },
+    "chain_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "cik": {
+      "type": "string",
+      "pattern": "^[0-9]{10}$"
+    },
+    "root_accession_no": {
+      "type": "string",
+      "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}$"
+    },
+    "root_form_type": {
+      "type": "string",
+      "enum": [
+        "10-K",
+        "10-Q",
+        "8-K",
+        "20-F"
+      ]
+    },
+    "root_filing_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "head_accession_no": {
+      "type": "string",
+      "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}$"
+    },
+    "head_form_type": {
+      "type": "string",
+      "enum": [
+        "10-K",
+        "10-K/A",
+        "10-Q",
+        "10-Q/A",
+        "8-K",
+        "8-K/A",
+        "20-F",
+        "20-F/A"
+      ]
+    },
+    "head_filing_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "edge_kind": {
+      "type": "string",
+      "enum": [
+        "ORIGIN",
+        "AMENDS",
+        "SUPERSEDES_FACT",
+        "RESTATES_PERIOD",
+        "RECASTS_PRESENTATION",
+        "REVISES_COMPARATIVE",
+        "INCORPORATES_BY_REFERENCE",
+        "ANNOUNCES_NON_RELIANCE",
+        "CORRECTS_EXHIBIT",
+        "WITHDRAWS_OR_REMOVES"
+      ]
+    },
+    "amendment_scope": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "FINANCIAL_RESTATEMENT",
+        "EXHIBIT_ONLY",
+        "COVER_OR_PART_III_ONLY",
+        "NON_RELIANCE_8K_402",
+        "RESTATEMENT_SCOPE_UNRESOLVED"
+      ]
+    },
+    "ordered_accessions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}$"
+      }
+    },
+    "affected_concepts": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 512,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}:[A-Za-z_][A-Za-z0-9_.-]{0,191}$"
+      }
+    },
+    "non_reliance_active": {
+      "type": "boolean"
+    },
+    "non_reliance_accession": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}$"
+    },
+    "non_reliance_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "reinstated_by_accession": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}$"
+    },
+    "reinstated_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "revision_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "as_of_cutoff_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    }
+  }
+}
